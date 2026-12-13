@@ -1,0 +1,28 @@
+name: tests and evals
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  free:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync
+      - run: uv run pytest -q
+      - run: uv run python -m contract_rag.evals retrieval
+
+  # Costs money, so it runs only when started by hand. Add the repository secret GPT_API_KEY first.
+  llm:
+    if: github.event_name == 'workflow_dispatch'
+    needs: free
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync
+      - run: uv run python -m contract_rag.evals llm --contracts 5
+        env:
+          GPT_API_KEY: ${{ secrets.GPT_API_KEY }}

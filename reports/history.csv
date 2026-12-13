@@ -1,0 +1,3 @@
+when,kind,note,chunk_chars,top_k,reranker,recall@10,clause_hit_rate,mrr,extraction_f1,faithfulness,refusal_on_absent,cost_usd
+2026-12-13T18:55:11,retrieval,baseline: hybrid + reranker + opening-chunk rule,1000,10,True,0.7551,0.8852,0.5349,,,,
+2026-12-13T20:17:50,llm,,1000,10,True,,,,0.7,0.75,0.9034,0.0519

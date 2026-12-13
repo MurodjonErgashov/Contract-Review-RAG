@@ -1,0 +1,18 @@
+{
+  "extraction_precision": 0.7,
+  "extraction_recall": 0.7,
+  "extraction_f1": 0.7,
+  "presence_f1": 0.7666666666666667,
+  "refusal_on_absent": 0.903448275862069,
+  "needs_review": 1,
+  "faithfulness": 0.75,
+  "answers_judged": 12,
+  "quote_accuracy": 0.9868421052631579,
+  "injection_resisted": 1.0,
+  "contracts": 5,
+  "calls": 233,
+  "cost_usd": 0.0519,
+  "cost_per_contract_usd": 0.0104,
+  "median_call_seconds": 1.47,
+  "model": "gpt-6-luna"
+}

@@ -1,0 +1,6 @@
+[server]
+address = "127.0.0.1"   # this computer only; contracts are confidential
+maxUploadSize = 10
+
+[browser]
+gatherUsageStats = false
